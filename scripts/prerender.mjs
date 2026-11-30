@@ -7,7 +7,10 @@ import { createServer } from "vite";
 
 const vite = await createServer({ server: { middlewareMode: true, ws: false }, appType: "custom", logLevel: "error" });
 const { default: App } = await vite.ssrLoadModule("/src/App.jsx");
-const { siteUrl } = await vite.ssrLoadModule("/src/data/siteData.js");
+const data = await vite.ssrLoadModule("/src/data/siteData.js");
+// Sem siteUrl preenchido, usa o endereço de produção que a Vercel informa no build
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = (data.siteUrl || (vercelHost ? `https://${vercelHost}` : "")).replace(/\/+$/, "");
 let html = fs.readFileSync("dist/index.html", "utf8");
 html = html.replace('<div id="root"></div>', () => `<div id="root">${renderToString(createElement(App))}</div>`);
 

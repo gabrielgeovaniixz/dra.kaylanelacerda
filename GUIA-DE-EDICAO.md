@@ -23,7 +23,7 @@ há um modelo comentado acima de cada lista.
 - `compartilhar.jpg`: imagem exibida ao compartilhar o link (1200x630)
 
 ## Antes de publicar
-Preencha `siteUrl` em `siteData.js` com o domínio final e rode `npm run build`.
+Na Vercel o endereço é detectado sozinho. Para fixar um domínio, preencha `siteUrl` em `siteData.js`.
 O build gera o link canônico, a imagem de compartilhamento e o sitemap.
 
 ## Crédito do rodapé
