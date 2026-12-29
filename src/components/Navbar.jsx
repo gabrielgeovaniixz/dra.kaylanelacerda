@@ -4,7 +4,24 @@ import { contact, dentist, navLinks } from "../data/siteData";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [here, setHere] = useState("");
   const toggle = useRef(null);
+
+  // Sublinha no menu a seção que está no meio da tela
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        const href = `#${e.target.id}`;
+        setHere((h) => (e.isIntersecting ? href : h === href ? "" : h));
+      }),
+      { rootMargin: "-45% 0px -54% 0px" }
+    );
+    navLinks.forEach((l) => {
+      const section = document.querySelector(l.href);
+      if (section) io.observe(section);
+    });
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -37,7 +54,7 @@ export default function Navbar() {
           <a className="brand" href="#inicio" onClick={() => setOpen(false)}>{dentist.name}</a>
           <nav id="menu" className="nav-links" aria-label="Principal">
             {navLinks.map((l) => (
-              <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>
+              <a key={l.href} href={l.href} aria-current={here === l.href ? "location" : undefined} onClick={() => setOpen(false)}>{l.label}</a>
             ))}
           </nav>
           <div className="nav-actions">

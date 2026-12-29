@@ -1,11 +1,12 @@
 import { SiInstagram, SiWhatsapp } from "react-icons/si";
 import { contact, credit, dentist, navLinks, whatsappLink } from "../data/siteData";
+import Words from "./Words";
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer-top">
-        <p className="footer-name">{dentist.name}</p>
+        <p className="footer-name" data-reveal><Words>{dentist.name}</Words></p>
         <nav aria-label="Rodapé">
           {navLinks.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}
         </nav>

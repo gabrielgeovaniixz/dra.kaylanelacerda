@@ -16,11 +16,16 @@ aparecem. Preencha somente com casos e depoimentos reais e autorizados;
 há um modelo comentado acima de cada lista.
 
 ## Fotos (public/assets/images/)
-- `kaylane-retrato-v2-*.webp` (cinco larguras, de 400 a 1210): retrato recortado
+- `kaylane-retrato-v3-*.webp` (seis larguras, de 400 a 1620): retrato recortado
   da abertura (fundo transparente)
-- `kaylane-jaleco.webp`: recorte da seção Tratamentos (fundo transparente)
-- `kaylane-sobre.webp` e `kaylane-sobre-480.webp`: foto da seção Sobre
+- `kaylane-jaleco-v2-*.webp` (400 a 1180): recorte da seção Tratamentos (fundo transparente)
+- `kaylane-sobre-v2-*.webp` (480 a 1706): foto da seção Sobre
 - `compartilhar.jpg`: imagem exibida ao compartilhar o link (1200x630)
+
+## Animações
+Ficam no fim de `src/index.css`, no bloco "Movimento". Para um elemento novo
+aparecer com a rolagem, use o atributo `data-reveal`. Quem ativa "reduzir
+movimento" no aparelho vê o site sem animações.
 
 ## Antes de publicar
 Na Vercel o endereço é detectado sozinho. Para fixar um domínio, preencha `siteUrl` em `siteData.js`.

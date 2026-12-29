@@ -11,11 +11,13 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import WhatsAppFloatButton from "./components/WhatsAppFloatButton";
 import { treatments } from "./data/siteData";
+import { useMotion } from "./hooks/useMotion";
 
 // Ordem das seções do site. O tratamento escolhido na seção "Tratamentos"
 // já chega marcado no agendamento (Contact).
 export default function App() {
   const [topic, setTopic] = useState(treatments[0].title);
+  useMotion();
 
   return (
     <>

@@ -83,12 +83,13 @@ export const whatsappLink = contact.whatsapp
 // =====================================================
 export const images = {
   // Recortes com fundo transparente (WebP)
-  portrait: "/assets/images/kaylane-retrato-v2-1210.webp",
+  portrait: "/assets/images/kaylane-retrato-v3-1210.webp",
   // Mesma foto em vários tamanhos: o navegador usa o mais próximo da tela, sem serrilhar
-  portraitSet: "/assets/images/kaylane-retrato-v2-400.webp 400w, /assets/images/kaylane-retrato-v2-520.webp 520w, /assets/images/kaylane-retrato-v2-660.webp 660w, /assets/images/kaylane-retrato-v2-810.webp 810w, /assets/images/kaylane-retrato-v2-1210.webp 1210w",
-  cutout: "/assets/images/kaylane-jaleco.webp",
-  about: "/assets/images/kaylane-sobre.webp",
-  aboutSmall: "/assets/images/kaylane-sobre-480.webp",
+  portraitSet: "/assets/images/kaylane-retrato-v3-400.webp 400w, /assets/images/kaylane-retrato-v3-520.webp 520w, /assets/images/kaylane-retrato-v3-660.webp 660w, /assets/images/kaylane-retrato-v3-810.webp 810w, /assets/images/kaylane-retrato-v3-1210.webp 1210w, /assets/images/kaylane-retrato-v3-1620.webp 1620w",
+  cutout: "/assets/images/kaylane-jaleco-v2-590.webp",
+  cutoutSet: "/assets/images/kaylane-jaleco-v2-400.webp 400w, /assets/images/kaylane-jaleco-v2-590.webp 590w, /assets/images/kaylane-jaleco-v2-885.webp 885w, /assets/images/kaylane-jaleco-v2-1180.webp 1180w",
+  about: "/assets/images/kaylane-sobre-v2-853.webp",
+  aboutSet: "/assets/images/kaylane-sobre-v2-480.webp 480w, /assets/images/kaylane-sobre-v2-853.webp 853w, /assets/images/kaylane-sobre-v2-1280.webp 1280w, /assets/images/kaylane-sobre-v2-1706.webp 1706w",
 };
 
 // =====================================================

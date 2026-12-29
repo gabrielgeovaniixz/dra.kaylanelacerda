@@ -1,4 +1,5 @@
 import { dentist, images } from "../data/siteData";
+import Words from "./Words";
 
 // Cada frase longa de dentist.aboutText vira um parágrafo, para facilitar a leitura.
 const sentences = dentist.aboutText.match(/[^.]+\.\s*/g) ?? [dentist.aboutText];
@@ -14,10 +15,10 @@ export default function About() {
     <section className="about" id="sobre">
       <div className="wrap about-grid">
         <div className="about-photo">
-          <img src={images.about} srcSet={`${images.aboutSmall} 480w, ${images.about} 853w`} sizes="(max-width: 800px) 90vw, 520px" width="853" height="1076" loading="lazy" decoding="async" alt={`${dentist.fullName} sorrindo, com a mão no bolso do jaleco`} />
+          <img src={images.about} srcSet={images.aboutSet} sizes="(max-width: 800px) 92vw, 540px" width="1706" height="2152" loading="lazy" decoding="async" alt={`${dentist.fullName} sorrindo, com a mão no bolso do jaleco`} />
         </div>
-        <div className="about-text">
-          <h2>{dentist.fullName}</h2>
+        <div className="about-text" data-reveal>
+          <h2><Words>{dentist.fullName}</Words></h2>
           <p className="lead">{dentist.profession}, {dentist.cro}</p>
           {paragraphs.map((p) => <p key={p}>{p.trim()}</p>)}
         </div>

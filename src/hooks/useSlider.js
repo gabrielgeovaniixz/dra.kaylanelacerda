@@ -15,12 +15,17 @@ export function useSlider(active) {
         el.removeAttribute("data-ready");
         return;
       }
-      const a = el.getBoundingClientRect();
-      const b = item.getBoundingClientRect();
+      // offset* ignora transforms, então a medida vale mesmo durante as animações
+      let x = 0;
+      let y = 0;
+      for (let n = item; n && n !== el; n = n.offsetParent) {
+        x += n.offsetLeft;
+        y += n.offsetTop;
+      }
       Object.assign(thumb.current.style, {
-        width: `${b.width}px`,
-        height: `${b.height}px`,
-        transform: `translate(${b.left - a.left}px, ${b.top - a.top}px)`,
+        width: `${item.offsetWidth}px`,
+        height: `${item.offsetHeight}px`,
+        transform: `translate(${x}px, ${y}px)`,
       });
       el.setAttribute("data-ready", "");
     };

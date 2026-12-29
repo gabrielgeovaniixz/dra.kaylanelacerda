@@ -2,6 +2,7 @@ import { useState } from "react";
 import { SiWhatsapp } from "react-icons/si";
 import { contact, dentist, periods, treatments, whatsappWith } from "../data/siteData";
 import { useSlider } from "../hooks/useSlider";
+import Words from "./Words";
 
 // Grupo de opções com destaque deslizante (são radios de verdade).
 function Choice({ legend, name, options, value, onChange }) {
@@ -31,20 +32,20 @@ export default function Contact({ topic, setTopic }) {
   return (
     <section className="contact" id="contato">
       <div className="wrap contact-grid">
-        <div className="book" id="agendar">
-          <h2>Agende sua avaliação</h2>
+        <div className="book" id="agendar" data-reveal>
+          <h2><Words>Agende sua avaliação</Words></h2>
           <Choice legend="O que você procura?" name="motivo" options={treatments.map((t) => t.title)} value={topic} onChange={setTopic} />
           <Choice legend="Melhor período" name="periodo" options={periods} value={period} onChange={setPeriod} />
           <div className="preview">
             <span>Sua mensagem</span>
-            <p aria-live="polite">{message}</p>
+            <p aria-live="polite"><span className="swap" key={message}>{message}</span></p>
           </div>
           <a className="btn btn-rose" href={whatsappWith(message)} target="_blank" rel="noopener noreferrer">
             <SiWhatsapp size={18} aria-hidden="true" /> Enviar pelo WhatsApp
           </a>
           <p className="note">O WhatsApp abre com a mensagem pronta. O horário é confirmado por lá.</p>
         </div>
-        <dl className="contact-list">
+        <dl className="contact-list" data-reveal>
           <div><dt>Telefone e WhatsApp</dt><dd><a href={`tel:+${contact.whatsapp}`}>{contact.phone}</a></dd></div>
           <div><dt>Instagram</dt><dd><a href={contact.instagram} target="_blank" rel="noopener noreferrer">{contact.instagramHandle}</a></dd></div>
           <div><dt>E-mail</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>

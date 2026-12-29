@@ -18,7 +18,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <!-- canonical e og:image entram no build quando siteUrl estiver preenchido em siteData.js -->
 
-    <link rel="preload" as="image" type="image/webp" href="/assets/images/kaylane-retrato-v2-1210.webp" imagesrcset="/assets/images/kaylane-retrato-v2-400.webp 400w, /assets/images/kaylane-retrato-v2-520.webp 520w, /assets/images/kaylane-retrato-v2-660.webp 660w, /assets/images/kaylane-retrato-v2-810.webp 810w, /assets/images/kaylane-retrato-v2-1210.webp 1210w" imagesizes="(orientation: portrait) and (max-width: 899px) min(100vw, calc(74.4svh - 141px), 640px), (max-height: 560px) 357px, clamp(357px, min(74.4svh - 92px, 40.2vw), 803px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href="/assets/images/kaylane-retrato-v3-1210.webp" imagesrcset="/assets/images/kaylane-retrato-v3-400.webp 400w, /assets/images/kaylane-retrato-v3-520.webp 520w, /assets/images/kaylane-retrato-v3-660.webp 660w, /assets/images/kaylane-retrato-v3-810.webp 810w, /assets/images/kaylane-retrato-v3-1210.webp 1210w, /assets/images/kaylane-retrato-v3-1620.webp 1620w" imagesizes="(orientation: portrait) and (max-width: 899px) min(100vw, calc(74.4svh - 141px), 640px), (max-height: 560px) 357px, clamp(357px, min(74.4svh - 92px, 40.2vw), 803px)" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Hanken+Grotesk:wght@400..600&display=swap" rel="stylesheet" />
@@ -34,6 +34,14 @@
         "areaServed": "Brasília - DF",
         "sameAs": ["https://www.instagram.com/dra.kaylanelacerd/"]
       }
+    </script>
+    <!-- Liga as animações de entrada; se o site não carregar em 5s, mostra tudo -->
+    <script>
+      (function (d) {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+        d.classList.add("motion");
+        setTimeout(function () { if (!d.hasAttribute("data-motion-ready")) d.classList.remove("motion"); }, 5000);
+      })(document.documentElement);
     </script>
   </head>
   <body>
