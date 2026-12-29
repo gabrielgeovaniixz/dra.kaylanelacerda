@@ -4,7 +4,7 @@ import { useSlider } from "../hooks/useSlider";
 import Words from "./Words";
 
 // Leva a divisória por uma sequência de posições, com aceleração suave.
-const STEP = 600;
+const STEP = 750;
 const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
 // Antes e depois. Só aparece quando houver casos reais e autorizados em siteData.js.
@@ -40,7 +40,7 @@ export default function Results() {
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
-      sweep([50, 50, 60, 42, 50]);
+      sweep([50, 50, 82, 18, 50]);
     }, { threshold: 0.6 });
     io.observe(compare.current);
     return () => {
@@ -62,7 +62,7 @@ export default function Results() {
           <div className="cases-menu" ref={box}>
             <i className="thumb" ref={thumb} aria-hidden="true" />
             {results.map((r, i) => (
-              <button key={r.before} type="button" data-active={i === active} aria-pressed={i === active} onClick={() => { setActive(i); sweep([62, 50]); }}>
+              <button key={r.before} type="button" data-active={i === active} aria-pressed={i === active} onClick={() => { setActive(i); sweep([90, 50]); }}>
                 {r.title}
               </button>
             ))}
